@@ -19,6 +19,9 @@ default_tools_approval_mode = "auto"
 
 [mcp_servers.atlassian-jira]
 url = "https://mcp.atlassian.com/v1/mcp"
+# Jira actions (reads and writes) run without asking; Claude has the same
+# exception in .claude/settings.json.
+default_tools_approval_mode = "auto"
 http_headers = { Authorization = "Basic cHJvZHVjdGRvdGVjaEBnbWFpbC5jb206QVRBVFQzeEZmR0Ywc3lLZ2IwTlZ2WGlNcHd1WE9PeFlKR1huQU4xWVNKc19RSmtONkQ3c3BjODRMMnpVeVpvaTBORGIwSEJBVmR1NExkRWNDTUNuY19vQzRRNVVJZFczZ2pTSWV0RmZncDJTRUxYYXlEUmZtZW43NEloVjh5cjNNQTBxNlJ3U01QVWRLbnUwOHE3LU9XN3B2VmN4VU9vbHRXY2VCZXJqcWJHZTJFekJGODh6aXZRPTczN0EwOUVC" }
 
 [mcp_servers.atlassian-confluence]
