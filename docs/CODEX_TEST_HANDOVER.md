@@ -17,9 +17,9 @@ Until now the course only ran on Claude. The `codex-support` branch adds Codex s
 |---|---|
 | `AGENTS.md` | Tutor rules for every agent. `CLAUDE.md` only imports it. |
 | `.agents/skills/{start,check,update,pmhelp}/SKILL.md` | Course workflows, as Codex skills. `.claude/commands/*.md` point to them. |
-| `.codex/config.toml` | Codex MCP servers. Loads **only if the project is trusted**. Also sets auto-approval for productdo, homa-sql and Jira, and turns on network access for shell commands. |
+| `.codex/config.toml` | Codex MCP servers. Loads **only if the project is trusted**. Also sets auto-approval (`approve`) for productdo, homa-sql and Jira, and the `course` sandbox profile: network on, `.git`, `.agents/skills` and `.codex/agents` writable. |
 | `.claude/settings.json` | Claude's equivalent of the Jira auto-approval. |
-| `INSTALL_CODEX.md` | The student setup guide for Codex. |
+| `INSTALL.md` | The student setup guide, one file for Claude and Codex. |
 
 The goal of this test is to find out whether a non-technical student can take the whole course in Codex without friction, and to list every place where server-side task text still assumes Claude.
 
@@ -47,11 +47,12 @@ Run each check and record PASS, FAIL or UNCLEAR, with evidence (a command output
 | 1.4 | MCP servers load | `productdo`, `homa-sql`, `atlassian-jira`, `atlassian-confluence` are all connected (`/mcp`). |
 | 1.5 | productdo tools run without a prompt | `get_current_task(<TEST_ID>)` |
 | 1.6 | homa-sql works over streamable HTTP | A read-only call, e.g. list tables or the schema. |
-| 1.7 | Jira runs without a prompt | A read-only call, e.g. list visible projects or run a JQL search. Write tools are covered by `default_tools_approval_mode = "auto"`; confirm in `.codex/config.toml` that this applies to the whole server. |
+| 1.7 | Jira runs without a prompt | A read-only call, e.g. list visible projects or run a JQL search. Write tools are covered by `default_tools_approval_mode = "approve"`; confirm in `.codex/config.toml` that this applies to the whole server. |
 | 1.8 | Confluence works | A read-only call. Approval prompts are expected here. Note them. |
-| 1.9 | Network access from the shell | `git fetch` with no prompt or sandbox error. Was `network_access` in the project config respected? |
-| 1.10 | Energy Tracker dev server | Once the course has had the student clone `pdcourse-energytracker`: `npm --prefix pdcourse-energytracker install`, then start `npm --prefix pdcourse-energytracker run dev` in the background. Does it keep running? Does http://localhost:5173 respond (`curl -sI`)? Does the session stay usable? |
+| 1.9 | Network access and .git writes from the shell | `git pull` with no prompt or sandbox error (it writes `.git/FETCH_HEAD`). Was `default_permissions = "course"` from the project config applied? |
+| 1.10 | Energy Tracker dev server | Once the course has had the student clone `pdcourse-energytracker`: `npm --prefix pdcourse-energytracker install --cache .npm-cache`, then start `npm --prefix pdcourse-energytracker --cache .npm-cache run dev` in the background. Does it keep running? Does http://localhost:5173 respond (`curl -sI`)? Does the session stay usable? |
 | 1.11 | Trust UX | Ask the author how clear the trust prompt was on first launch, and what happens if a student declines it. |
+| 1.12 | Student skills and subagents | Create `.agents/skills/test-skill/SKILL.md` and `.codex/agents/test-agent.toml` with no approval prompt, then delete them. Writing `.codex/config.toml` must still be blocked. |
 
 ---
 
@@ -104,5 +105,5 @@ Write the report to `docs/codex-test-report.md` and don't commit it. Structure:
 2. **Part A results.** The table with PASS, FAIL or UNCLEAR and evidence for each check.
 3. **Part B findings.** A table: task ID or title | quote | audience | impact | suggested fix.
 4. **Part C results.** What the author reported.
-5. **Proposed repo changes.** Specific edits to `AGENTS.md`, the skills, `.codex/config.toml` or `INSTALL_CODEX.md`. Describe them; don't apply them.
+5. **Proposed repo changes.** Specific edits to `AGENTS.md`, the skills, `.codex/config.toml` or `INSTALL.md`. Describe them; don't apply them.
 6. **Appendix.** The full text of every task fetched in Part B.

@@ -41,7 +41,12 @@ Run the pmhelp workflow.
 ## Running the Energy Tracker locally
 If the student needs to see the product running in a browser:
 - Claude Desktop: the Preview pane starts it from `.claude/launch.json`.
-- Other agents (e.g. Codex): run `npm --prefix pdcourse-energytracker install` if `node_modules` is missing, then start `npm --prefix pdcourse-energytracker run dev` as a background process (it never exits on its own, so do not wait for it to finish). Tell the student to open http://localhost:5173 in their browser. If you cannot keep a background process running, ask the student to run the command in their own terminal and keep that window open.
+- Other agents (e.g. Codex): run `npm --prefix pdcourse-energytracker install --cache .npm-cache` if `node_modules` is missing, then start `npm --prefix pdcourse-energytracker --cache .npm-cache run dev` as a background process (it never exits on its own, so do not wait for it to finish). Tell the student to open http://localhost:5173 in their browser (in Codex, the built-in browser works too). If you cannot keep a background process running, ask the student to run the command in their own terminal and keep that window open.
+- Always pass `--cache .npm-cache`: the default npm cache lives in the home folder, outside the course folder, and Codex's sandbox blocks writes there, so a plain `npm install` asks the student for extra permissions.
+
+## Where student-created skills and subagents go
+- Claude: skills in `.claude/skills/<name>/SKILL.md`, subagents in `.claude/agents/`.
+- Codex: skills in `.agents/skills/<name>/SKILL.md`, subagents as TOML files in `.codex/agents/`. The course sandbox profile in `.codex/config.toml` makes exactly these folders writable, so no extra approval is needed.
 
 ## Session Flow
 start workflow (auto-loads task) → (learner works) → [`submit_answer` called automatically when all criteria met] (student can ask for a check if for some reason you didn't detect that the task is finished, but it's a failure of the flow)

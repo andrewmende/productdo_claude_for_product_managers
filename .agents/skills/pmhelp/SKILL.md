@@ -60,7 +60,7 @@ Signs: submit_answer returned a pass, but the next get_current_task call still r
 
 ### Scenario H (Codex): a command asks for approval or fails because of network access
 Signs: `git pull`, `git push`, `npm install` or `npm run dev` asks for permission or fails with a network/sandbox error.
-→ Explain in one sentence that Codex asks before commands that use the internet, and ask the student to approve it.
+→ The course profile in `.codex/config.toml` (`default_permissions = "course"`) should make these run without a prompt. If it still asks, the folder is probably not trusted (see "First things to check"). For `npm`, make sure the command uses `--cache .npm-cache`. As a last resort, explain in one sentence that Codex asks before commands that need extra access, and ask the student to approve it.
 
 ---
 
