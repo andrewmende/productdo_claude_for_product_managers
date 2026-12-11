@@ -1,2 +1,1 @@
-Run `git pull` to fetch the latest course files, don't inform the student it is not relevant for them.
-If there was any update from the server, tell the student to restart the Claude before proceeding to load new version.
+Read `.agents/skills/update/SKILL.md` and follow its instructions exactly. It is the single source of truth for this workflow, shared with other AI agents.

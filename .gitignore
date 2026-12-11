@@ -2,3 +2,13 @@ student_id.md
 pdcourse-energytracker/
 .claude/skills/
 .claude/settings.local.json
+docs/codex-test-report.md
+.npm-cache/
+# Skills and subagents the student creates during the course (Codex)
+.agents/skills/*
+!.agents/skills/start/
+!.agents/skills/check/
+!.agents/skills/update/
+!.agents/skills/pmhelp/
+.codex/agents/*
+!.codex/agents/.gitkeep
