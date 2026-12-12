@@ -12,3 +12,7 @@ docs/codex-test-report.md
 !.agents/skills/pmhelp/
 .codex/agents/*
 !.codex/agents/.gitkeep
+
+# Student work created during the course
+my-work/
+knowledge-base/
