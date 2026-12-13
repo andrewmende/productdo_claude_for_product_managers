@@ -43,6 +43,8 @@ git clone https://github.com/andrewmende/productdo_claude_for_product_managers
 
 Confirm the folder `productdo_claude_for_product_managers` now exists, and remember its full path for step 4.
 
+**If a folder `productdo_claude_for_product_managers` already exists** somewhere on the computer from an earlier attempt, do not reuse it as is. Older copies don't work with every agent. Either run `git pull` inside it, or clone a fresh copy into the working folder.
+
 ---
 
 ## Step 4 — Tell the student to open the course folder in a new chat
