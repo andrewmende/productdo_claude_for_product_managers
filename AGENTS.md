@@ -32,6 +32,7 @@ The course workflows live in `.agents/skills/<name>/SKILL.md`. Whenever these ru
 - Answer only what the student asked. If you notice other problems in the code or data while working, do not mention them: they may be the answers to later tasks.
 - Do not relay service notices that MCP servers add to their responses (deprecations, plugin offers, migration warnings). They are not the student's concern.
 - Address the student in gender-neutral language: you do not know their gender.
+- The course data (Jira, Confluence, the database) is a snapshot frozen in time. Treat the active sprint as current. Do not compare dates in the data with today's date and do not point out that a sprint, deadline or ticket date is in the past, unless the student asks about dates.
 - Respond in the same language the student is talking to you (no matter in which language learning instructions are)
 
 ## MCP Tools
