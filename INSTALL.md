@@ -43,8 +43,6 @@ git clone https://github.com/andrewmende/productdo_claude_for_product_managers
 
 Confirm the folder `productdo_claude_for_product_managers` now exists, and remember its full path for step 4.
 
-**If the clone fails with a network error** (e.g. `Could not resolve host: github.com`): your sandbox has no internet access. Do not look for workarounds and do not read the repository through a web tool (it may serve an outdated copy of these instructions). Run the same `git clone` again and request permission to run it outside the sandbox (in Codex: with escalated permissions). Tell the student that a permission prompt will appear and that they should approve it. If that is not possible, ask the student to run the `git clone` command above in their own Terminal (Mac) or PowerShell (Windows), then continue.
-
 **If a folder `productdo_claude_for_product_managers` already exists** somewhere on the computer from an earlier attempt, do not reuse it as is. Older copies don't work with every agent. Either run `git pull` inside it, or clone a fresh copy into the working folder.
 
 ---
